@@ -1,0 +1,61 @@
+@model IEnumerable<CozyComfortApp.Models.Order>
+<div class="container-fluid mt-4 px-4">
+    <div class="p-4 mb-5 rounded-4 shadow bg-primary text-white d-flex justify-content-between align-items-center"
+         style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%) !important;">
+        <h2 class="fw-bold mb-0"><i class="fas fa-shipping-fast me-2"></i> VELOCITY <span
+            class="fw-light">EXPRESS</span></h2>
+            <span class="badge bg-white text-primary px-3 py-2 rounded-pill">HIGH PRIORITY</span>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-7">
+                <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                    <h5 class="fw-bold mb-4">Incoming Stream</h5>
+                    <div class="list-group list-group-flush">
+                        @foreach (var order in Model)
+                        {
+                            <div class="list-group-item px-0 py-3 border-0 border-bottom">
+                                <div class="row align-items-center">
+                                    <div class="col-auto">
+                                        <div class="bg-primary text-white rounded-circle p-2 d-flex align-items-center justify-content-center"
+                                             style="width:45px; height:45px">
+                                            <i class="fas fa-box-open"></i>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <h6 class="fw-bold mb-0">@order.ProductName</h6>
+                                        <small class="text-muted">Client: @order.SellerEmail</small>
+                                    </div>
+                                    <div class="col-auto text-end">
+                                        <span class="d-block fw-bold text-primary">@order.Quantity units</span>
+                                        <a asp-action="ProcessOrder" asp-route-id="@order.Id"
+                                           class="btn btn-sm btn-outline-primary rounded-pill px-3 mt-1">SHIP</a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-light">
+                    <h5 class="fw-bold mb-3">Stock Refill Node</h5>
+                    @foreach (var item in (IEnumerable<CozyComfortApp.Models.Product>)ViewBag.Inventory)
+                    {
+                        <div class="p-3 bg-white rounded-4 mb-3 d-flex justify-content-between align-items-center shadow-sm">
+                            <span class="fw-bold">@item.Name</span>
+                            <form asp-action="SendFactoryRequest" method="post" class="d-flex gap-1">
+                                <input type="hidden" name="productId" value="@item.Id" />
+                                <input type="number" name="qty"
+                                       class="form-control form-control-sm text-center border-0 bg-light" style="width:50px"
+                                       value="25">
+                                <button type="submit" class="btn btn-sm btn-dark rounded-circle" title="Request Stock"><i
+                                    class="fas fa-plus"></i></button>
+                                </form>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>

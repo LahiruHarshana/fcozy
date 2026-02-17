@@ -1,0 +1,6 @@
+@CozyService_HostAddress = http://localhost:5145
+
+GET {{CozyService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

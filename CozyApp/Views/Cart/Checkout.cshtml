@@ -1,0 +1,131 @@
+@model CozyComfortApp.Models.CheckoutViewModel
+
+<div class="container mt-5 pt-5 pb-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold" style="font-family: 'Playfair Display', serif;">Checkout Details</h1>
+        <p class="text-muted small text-uppercase letter-spacing-2">Secure Fulfillment & Shipping</p>
+    </div>
+
+    <div class="row g-0 rounded-5 shadow-lg overflow-hidden bg-white border">
+        <div class="col-lg-7 p-5">
+            <h4 class="fw-bold mb-4 d-flex align-items-center">
+                <span
+                class="bg-dark text-white rounded-circle d-inline-flex align-items-center justify-content-center me-3"
+                style="width: 35px; height: 35px; font-size: 0.9rem;">1</span>
+                Shipping Destination
+            </h4>
+
+            <form asp-action="PlaceOrder" method="post" class="needs-validation">
+                <input type="hidden" name="DistributorName" value="@Model.DistributorName" />
+                <input type="hidden" asp-for="Quantity" />
+                <input type="hidden" asp-for="UnitPrice" />
+
+                <div class="mb-4">
+                    <label class="form-label small fw-bolder text-muted">RECEIVER FULL NAME</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-0"><i class="fas fa-user text-muted"></i></span>
+                        <input asp-for="CustomerName" class="form-control border-0 bg-light p-3"
+                               placeholder="e.g. Kamal Perera" required />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label small fw-bolder text-muted">CONTACT EMAIL</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i
+                                class="fas fa-envelope text-muted"></i></span>
+                                <input asp-for="Email" class="form-control border-0 bg-light p-3" type="email"
+                                       placeholder="name@domain.com" required />
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label small fw-bolder text-muted">PHONE NUMBER</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0"><i
+                                    class="fas fa-phone text-muted"></i></span>
+                                    <input asp-for="PhoneNumber" class="form-control border-0 bg-light p-3"
+                                           placeholder="0712345678" required />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-bolder text-muted">DELIVERY ADDRESS</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0"><i
+                                    class="fas fa-map-marker-alt text-muted"></i></span>
+                                    <textarea asp-for="DeliveryAddress" class="form-control border-0 bg-light p-3" rows="3"
+                                              placeholder="Street, City, Postal Code" required></textarea>
+                                </div>
+                            </div>
+
+                            <div class="mt-5 d-flex align-items-center justify-content-between">
+                                <a asp-action="GetQuotations" class="text-muted text-decoration-none small fw-bold">
+                                    <i class="fas fa-chevron-left me-1"></i> BACK TO QUOTES
+                                </a>
+                                <button type="submit" class="btn btn-dark rounded-pill px-5 py-3 fw-bold shadow-lg">
+                                    FINALIZE ORDER <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="col-lg-5 p-5 bg-light d-flex flex-column justify-content-center border-start">
+                        <h4 class="fw-bold mb-4 d-flex align-items-center">
+                            <span
+                            class="bg-gold text-dark rounded-circle d-inline-flex align-items-center justify-content-center me-3"
+                            style="width: 35px; height: 35px; font-size: 0.9rem; background:#d4af37;">2</span>
+                            Order Summary
+                        </h4>
+
+                        <div class="bg-white p-4 rounded-4 shadow-sm border mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="text-muted small fw-bold">DISTRIBUTOR</span>
+                                <span class="badge bg-dark rounded-pill">@Model.DistributorName</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="text-muted small fw-bold">TOTAL ITEMS</span>
+                                <span class="fw-bold">@Model.Quantity Items</span>
+                            </div>
+                            <hr class="opacity-10">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h6 mb-0 fw-bold">TOTAL PAYABLE</span>
+                                <span class="h4 mb-0 fw-bold" style="color: #d4af37;">LKR @Model.TotalAmount.ToString("N2")</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-white rounded-4 border-0 shadow-sm d-flex align-items-center mb-3">
+                            <div class="bg-success text-white rounded-circle p-2 me-3 shadow-sm">
+                                <i class="fas fa-check" style="font-size: 0.8rem;"></i>
+                            </div>
+                            <span class="small text-muted fw-bold">Free Express Shipping Included</span>
+                        </div>
+
+                        <div class="p-3 bg-white rounded-4 border-0 shadow-sm d-flex align-items-center">
+                            <div class="bg-warning text-dark rounded-circle p-2 me-3 shadow-sm">
+                                <i class="fas fa-clock" style="font-size: 0.8rem;"></i>
+                            </div>
+                            <span class="small text-muted fw-bold">Estimated Arrival: 5 Working Days</span>
+                        </div>
+
+                        <p class="mt-5 small text-muted text-center opacity-50">
+                            By placing the order, you agree to Cozy Comfort's premium distribution terms.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <style>
+                .input-group-text {
+                    border-radius: 12px 0 0 12px !important;
+                }
+
+                .form-control {
+                    border-radius: 0 12px 12px 0 !important;
+                }
+
+                .letter-spacing-2 {
+                    letter-spacing: 2px;
+                }
+            </style>

@@ -1,0 +1,65 @@
+@model IEnumerable<CozyComfortApp.Models.Order>
+<div class="container-fluid mt-5">
+    <div class="card border-0 shadow-lg rounded-5 p-5 mb-5" style="background: #ffffff;">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="fw-bold mb-1" style="color: #2575fc; font-family: 'Playfair Display', serif;">NEXUS SUPPLY
+                    CHAIN</h1>
+                    <p class="text-muted">Global Partner Distribution Node</p>
+                </div>
+                <div class="col-md-4 text-md-end"><span class="h5 fw-bold text-success"><i class="fas fa-check-circle"></i>
+                    NODE HEALTHY</span></div>
+                </div>
+            </div>
+
+            <h4 class="fw-bold mb-4 ps-3">Client Requests</h4>
+            <div class="row g-4 mb-5">
+                @foreach (var order in Model)
+                {
+                    <div class="col-md-6">
+                        <div class="card border-0 shadow rounded-4 p-4 h-100 bg-white border-bottom border-primary border-4">
+                            <div class="d-flex justify-content-between mb-3 align-items-start">
+                                <div>
+                                    <h5 class="fw-bold mb-0">@order.ProductName</h5>
+                                    <span class="text-muted small">Reference: NEX-@order.Id</span>
+                                </div>
+                                <span class="badge bg-primary rounded-pill px-3">@order.Status</span>
+                            </div>
+                            <div class="p-3 bg-light rounded-4 mb-4">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <small class="text-muted text-uppercase d-block">Requested By</small>
+                                        <span class="fw-bold small">@order.SellerEmail</span>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <small class="text-muted text-uppercase d-block">Quantity</small>
+                                        <span class="h4 fw-bold mb-0 text-primary">@order.Quantity</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a asp-action="ProcessOrder" asp-route-id="@order.Id"
+                               class="btn btn-outline-primary w-100 rounded-pill fw-bold">MANAGE SHIPMENT</a>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <h4 class="fw-bold mb-4 ps-3">Inventory Optimization</h4>
+            <div class="row g-3">
+                @foreach (var item in (IEnumerable<CozyComfortApp.Models.Product>)ViewBag.Inventory)
+                {
+                    <div class="col-md-3">
+                        <div class="card border-0 shadow-sm rounded-4 p-3 text-center transition-up h-100">
+                            <h6 class="fw-bold mb-1">@item.Name</h6>
+                            <p class="text-muted small mb-3">On Hand: @item.StockQuantity</p>
+                            <form asp-action="SendFactoryRequest" method="post">
+                                <input type="hidden" name="productId" value="@item.Id" />
+                                <input type="number" name="qty"
+                                       class="form-control text-center mb-2 border-0 bg-light rounded-pill small" value="100">
+                                <button type="submit" class="btn btn-primary w-100 rounded-pill btn-sm">REFILL</button>
+                            </form>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>

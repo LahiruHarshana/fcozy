@@ -1,0 +1,74 @@
+/* Cozy Comfort - Modern Premium Theme */
+:root {
+  --primary-gold: #d4af37;
+  --soft-white: #ffffff;
+  --light-gray: #f4f4f4;
+  --text-dark: #222222;
+}
+
+body {
+  color: var(--text-dark);
+}
+
+/* Luxury Card Design */
+.card {
+  border: none;
+  border-radius: 0;
+  /* Square edges look more premium */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  background: #fff;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--text-dark);
+  border: none;
+  border-radius: 0;
+  padding: 12px 25px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-gold);
+  color: #fff;
+}
+
+/* Form Inputs */
+.form-control {
+  border-radius: 0;
+  border: 1px solid #ddd;
+  padding: 12px;
+}
+
+.form-control:focus {
+  border-color: var(--primary-gold);
+  box-shadow: none;
+}
+
+/* Badge Styling */
+.badge {
+  background-color: var(--primary-gold) !important;
+  font-weight: 300;
+  text-transform: uppercase;
+}
+
+/* Tables */
+.table {
+  background: white;
+  border-radius: 8px;
+}
+
+.table thead {
+  background: var(--light-gray);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}

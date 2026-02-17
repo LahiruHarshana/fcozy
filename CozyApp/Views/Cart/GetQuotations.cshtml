@@ -1,0 +1,130 @@
+@model CozyComfortApp.Models.QuotationSummaryViewModel
+
+<div class="container mt-5 pt-4">
+    <div class="text-center mb-5">
+        <h4 class="text-uppercase mb-2"
+            style="letter-spacing: 5px; color: #d4af37; font-size: 0.7rem; font-weight: 900;">Global Logistics Network
+        </h4>
+        <h2 class="fw-bold" style="font-family: 'Playfair Display', serif; font-size: 2.5rem;">Market Insights</h2>
+        <p class="text-muted small">Real-time offers from our verified premium distributors</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="row g-4">
+                @if (Model.Quotations != null && Model.Quotations.Any())
+                {
+                    foreach (var quote in Model.Quotations)
+                    {
+                        // Logic to map original names to our fancy new names
+                        string fancyName = quote.DistributorName;
+                        string icon = "fa-building";
+
+                        if (quote.DistributorName.Contains("Direct")) { fancyName = "Aura Logistics Hub"; icon = "fa-crown"; }
+                        else if (quote.DistributorName.Contains("Express"))
+                        {
+                            fancyName = "Velocity Distribution"; icon =
+                "fa-shipping-fast";
+                        }
+                        else if (quote.DistributorName.Contains("Partner"))
+                        {
+                            fancyName = "Nexus Supply Chain"; icon =
+                "fa-project-diagram";
+                        }
+
+                        <div class="col-md-6">
+                            <div class="card h-100 border-0 shadow-sm rounded-5 p-4 transition-hover @(quote.IsBestPrice ? "border-gold-accent" : "")"
+                                 style="background: #fff;">
+                                @if (quote.IsBestPrice)
+                                {
+                                    <div class="text-end">
+                                        <span class="badge rounded-pill px-3 py-2 mb-2 animate-pop"
+                                              style="background: #d4af37; color: #000; font-size: 0.65rem; font-weight: 800; letter-spacing: 1px;">
+                                            OPTIMAL SELECTION
+                                        </span>
+                                    </div>
+                                }
+                                <div class="d-flex align-items-center mb-4">
+                                    <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center shadow-sm"
+                                         style="width: 60px; height: 60px; font-size: 1.2rem;">
+                                        <i class="fas @icon"></i>
+                                    </div>
+                                    <div class="ms-3">
+                                        <h5 class="fw-bold mb-0" style="letter-spacing: -0.5px;">@fancyName</h5>
+                                        <small class="text-muted text-uppercase fw-bold"
+                                               style="font-size: 0.6rem; letter-spacing: 1px;">Verified Tier-1 Partner</small>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <p class="text-muted small mb-1">Contract Valuation</p>
+                                    <h3 class="fw-bold text-dark">LKR @quote.Price.ToString("N2")</h3>
+                                </div>
+
+                                <a asp-controller="Cart" asp-action="Checkout" asp-route-distributor="@quote.DistributorName"
+                                       asp-route-total="@quote.Price"
+                                       class="btn btn-dark w-100 py-3 rounded-pill fw-bold text-uppercase letter-spacing-1 @(quote.IsBestPrice ? "btn-glow" : "")"
+                                       style="font-size: 0.8rem; transition: 0.4s;">
+                                    Confirm Selection
+                                </a>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12 text-center py-5">
+                        <div class="p-5 rounded-5 bg-light border border-dashed">
+                            <i class="fas fa-satellite-dish fa-3x mb-3 opacity-25"></i>
+                            <h5 class="text-muted">Awaiting responses from the network...</h5>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .transition-hover {
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .transition-hover:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12) !important;
+    }
+
+    .border-gold-accent {
+        border: 2px solid #d4af37 !important;
+        background: linear-gradient(to bottom, #fff, #fffcf5) !important;
+    }
+
+    .btn-glow {
+        background: #d4af37 !important;
+        color: #000 !important;
+        border: none !important;
+        box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-glow:hover {
+        transform: scale(1.02);
+        box-shadow: 0 15px 30px rgba(212, 175, 55, 0.5);
+    }
+
+    .animate-pop {
+        animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @@keyframes pop {
+        0% {
+            transform: scale(0.5);
+            opacity: 0;
+        }
+
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+</style>

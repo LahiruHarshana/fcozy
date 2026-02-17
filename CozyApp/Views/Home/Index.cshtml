@@ -1,0 +1,202 @@
+﻿@{
+    ViewData["Title"] = "Welcome | Cozy Comfort";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;700&display=swap"
+    rel="stylesheet">
+
+    <style>
+                body,
+                html {
+                    height: 100%;
+                    margin: 0;
+                    font-family: 'Inter', sans-serif;
+                    overflow: hidden;
+                }
+                .portal-wrapper {
+                    display: flex;
+                    height: 100vh;
+                    width: 100vw;
+                }
+
+                .portal-side {
+                    position: relative;
+                    flex: 1;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+                    overflow: hidden;
+                    text-decoration: none;
+                    color: white;
+                    background-size: cover;
+                    background-position: center;
+                }
+
+                /* Images and Overlays */
+                .seller-side {
+                    background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=2000');
+                    /* Luxury Interior/Textile Image */
+                }
+
+                .distributor-side {
+                    background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=2000');
+                    /* Industrial/Warehouse Image */
+                }
+
+                .overlay {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.7);
+                    /* Dark overlay to make text pop */
+                    transition: 0.5s;
+                    z-index: 1;
+                }
+
+                .side-content {
+                    z-index: 10;
+                    text-align: center;
+                    padding: 40px;
+                    transition: 0.5s;
+                }
+                .portal-side:hover {
+                    flex: 1.6;
+                }
+                .portal-side:hover .overlay {
+                    background: rgba(0, 0, 0, 0.4);
+                }
+
+                /* Lightens on hover */
+
+                .gold-text {
+                    color: #d4af37;
+                }
+
+                /* Floating Brand Center */
+                .brand-center {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    z-index: 100;
+                    text-align: center;
+                    pointer-events: none;
+                }
+
+                .brand-logo {
+                    font-family: 'Playfair Display', serif;
+                    font-size: 3.5rem;
+                    letter-spacing: 8px;
+                    color: white;
+                    background: rgba(15, 15, 15, 0.85);
+                    padding: 15px 50px;
+                    backdrop-filter: blur(15px);
+                    border: 1px solid rgba(212, 175, 55, 0.4);
+                    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+                }
+
+                .btn-fancy {
+                    border-radius: 50px;
+                    padding: 12px 35px;
+                    font-weight: 700;
+                    letter-spacing: 1px;
+                    text-transform: uppercase;
+                    font-size: 0.8rem;
+                    transition: 0.3s;
+                }
+
+                .btn-seller {
+                    background: white;
+                    color: black;
+                    border: none;
+                }
+
+                .btn-seller:hover {
+                    background: #d4af37;
+                    color: white;
+                    transform: translateY(-5px);
+                }
+
+                .btn-dist {
+                    background: #d4af37;
+                    color: black;
+                    border: none;
+                }
+
+                .btn-dist:hover {
+                    background: white;
+                    transform: translateY(-5px);
+                }
+
+                @@media (max-width: 992px) {
+                    .portal-wrapper {
+                        flex-direction: column;
+                    }
+
+                    .brand-logo {
+                        font-size: 2.2rem;
+                        padding: 10px 30px;
+                    }
+
+                    .portal-side:hover {
+                        flex: 1;
+                    }
+                }
+    </style>
+</head>
+
+<body>
+
+    <div class="brand-center">
+        <h1 class="brand-logo">COZY COMFORT</h1>
+        <p class="text-white small mt-3 opacity-75 fw-bold" style="letter-spacing: 6px;">PREMIUM TEXTILE GATEWAY</p>
+    </div>
+
+    <div class="portal-wrapper">
+        <div class="portal-side seller-side">
+            <div class="overlay"></div>
+            <div class="side-content">
+                <h4 class="gold-text fw-bold mb-2" style="letter-spacing: 5px; font-size: 0.9rem;">RETAIL</h4>
+                <h2 class="display-3 fw-bold mb-4">SELLER</h2>
+                <p class="opacity-75 mb-5 mx-auto" style="max-width: 350px; font-weight: 300;">Elevate your boutique
+                    business with our premium curated blanket collections.</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="/Account/Login" class="btn btn-fancy btn-seller shadow-lg">Enter Portal</a>
+                        <a href="/Account/Register?role=Seller" class="btn btn-fancy btn-outline-light">Join Network</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portal-side distributor-side">
+                <div class="overlay"></div>
+                <div class="side-content">
+                    <h4 class="text-white fw-bold mb-2" style="letter-spacing: 5px; font-size: 0.9rem;">SUPPLY CHAIN</h4>
+                    <h2 class="display-3 fw-bold mb-4 gold-text">DISTRIBUTOR</h2>
+                    <p class="opacity-75 mb-5 mx-auto" style="max-width: 350px; font-weight: 300;">Streamline global
+                        distribution and manage high-volume wholesale inventory.</p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="/Account/DistributorLogin" class="btn btn-fancy btn-dist shadow-lg">Access Hub</a>
+                            <a href="/Account/Register?role=Distributor" class="btn btn-fancy btn-outline-light">Partner With
+                                Us</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+            </body>
+
+        </html>
