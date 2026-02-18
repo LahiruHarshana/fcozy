@@ -5,7 +5,7 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CozyService", "CozyService\CozyService.csproj", "{DA6D4DDE-99C6-4670-8D70-F3D710ED614B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CozyComfortApp", "CozyComfortApp\CozyComfortApp.csproj", "{18EC1C46-4C11-447B-8E68-34591BA2E91C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CozyComfortApp", "CozyApp\CozyComfortApp.csproj", "{18EC1C46-4C11-447B-8E68-34591BA2E91C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -1,125 +1,154 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cozy Comfort | Premium Living</title>
-
-    <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap"
-    rel="stylesheet">
-
+    <title>@ViewData["Title"] - Cozy Comfort</title>
+    
+    <!-- 1. Google Fonts: Inter + Playfair Display + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- 2. Bootstrap 5 (CDN) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" />
-
-    <style>
-            :root {
-                --accent-color: #d4af37;
-                /* Gold accent */
-                --dark-bg: #1a1a1a;
-                --glass-nav: rgba(26, 26, 26, 0.95);
-            }
-
-            body {
-                font-family: 'Inter', sans-serif;
-                background-color: #fcfcfc;
-            }
-
-            h1,
-            h2,
-            .navbar-brand {
-                font-family: 'Playfair Display', serif;
-            }
-
-            /* Modern Glass Navbar */
-            .navbar-custom {
-                background: var(--glass-nav);
-                backdrop-filter: blur(10px);
-                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-                padding: 15px 0;
-            }
-
-            .navbar-brand {
-                font-size: 1.5rem;
-                letter-spacing: 1px;
-                color: var(--accent-color) !important;
-            }
-
-            .nav-link {
-                text-transform: uppercase;
-                font-size: 0.85rem;
-                font-weight: 600;
-                letter-spacing: 1px;
-                margin: 0 10px;
-                transition: 0.3s;
-            }
-
-            .nav-link:hover {
-                color: var(--accent-color) !important;
-            }
-
-            .btn-logout {
-                border: 1px solid var(--accent-color);
-                color: var(--accent-color) !important;
-                border-radius: 0;
-                padding: 5px 20px;
-                transition: 0.4s;
-            }
-
-            .btn-logout:hover {
-                background: var(--accent-color);
-                color: #fff !important;
-            }
-    </style>
+    
+    <!-- 3. Global CSS (Arctic Dusk Design System) -->
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
 </head>
-
 <body>
     @{
         var controller = ViewContext.RouteData.Values["controller"]?.ToString();
         var action = ViewContext.RouteData.Values["action"]?.ToString();
+        var isDistributor = controller == "Distributor";
+        var isLandingPage = controller == "Home" && action == "Index";
     }
 
-    @if (!(controller == "Home" && action == "Index"))
+    @if (!isLandingPage)
     {
-        <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
-            <div class="container">
-                <a class="navbar-brand fw-bold" href="/">
-                    <i class="fas fa-crown me-2"></i>COZY COMFORT
-                </a>
+        @if (isDistributor)
+        {
+            /* -------------------------------------------------------------------------- */
+            /*                            A. DISTRIBUTOR LAYOUT                           */
+            /* -------------------------------------------------------------------------- */
+            <div class="layout-wrapper">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-logo">
+                        <i class="fas fa-boxes-stacked me-2 text-primary"></i> <br>
+                        COZY <span>HUB</span>
+                    </div>
 
-                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+                    <nav class="d-flex flex-column gap-2">
+                        <a href="/Distributor/Index" class="nav-item-sidebar @(action == "Index" ? "active" : "")">
+                            <i class="fas fa-chart-pie w-25px"></i> Dashboard
+                        </a>
+                        <a href="/Distributor/RequestStock" class="nav-item-sidebar @(action == "RequestStock" ? "active" : "")">
+                            <i class="fas fa-cubes w-25px"></i> Request Stock
+                        </a>
+                    </nav>
 
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto align-items-center">
-                        @if (controller != "Distributor")
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link" href="/Home/Store">Collection</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="/Cart/Index">
-                                    <i class="fas fa-shopping-bag"></i> Bag
-                                </a>
-                            </li>
-                        }
-                        <li class="nav-item ms-lg-3">
-                            <a class="btn btn-logout btn-sm" href="/">LOGOUT</a>
-                        </li>
-                    </ul>
+                    <div class="sidebar-footer">
+                        <a href="/" class="nav-item-sidebar text-danger">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </div>
+                </aside>
+
+                <!-- Main Panel -->
+                <div class="main-content w-100">
+                    <header class="topbar-dist">
+                        <div class="d-flex align-items-center text-muted small">
+                            <span class="text-uppercase fw-bold letter-spacing-1">Portal Access</span>
+                            <span class="mx-2">/</span>
+                            <span class="text-primary fw-bold">@controller</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <button class="btn btn-sm btn-icon rounded-circle bg-light border-0"><i class="fas fa-bell"></i></button>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold small" style="width: 35px; height: 35px;">D</div>
+                            </div>
+                        </div>
+                    </header>
+                    
+                    <main role="main" class="pb-3">
+                        @RenderBody()
+                    </main>
                 </div>
             </div>
-        </nav>
+        }
+        else
+        {
+            /* -------------------------------------------------------------------------- */
+            /*                              B. SELLER LAYOUT                              */
+            /* -------------------------------------------------------------------------- */
+            <nav class="navbar navbar-expand-lg fixed-top navbar-glass">
+                <div class="container">
+                    <a class="navbar-brand brand-logo" href="/Home/Store">
+                        COZY.
+                    </a>
+                    
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    
+                    <div class="collapse navbar-collapse" id="navbarText">
+                        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a class="nav-link-cc @(controller == "Home" && action == "Store" ? "active" : "")" href="/Home/Store">Collection</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link-cc @(controller == "Home" && action == "MyOrders" ? "active" : "")" href="/Home/MyOrders">My Orders</a>
+                            </li>
+                            @if(controller == "Manufacturer") {
+                                <li class="nav-item">
+                                    <a class="nav-link-cc active" href="#">Portal</a>
+                                </li>
+                            }
+                        </ul>
+                        
+                        <div class="d-flex align-items-center gap-3">
+                            <a href="/Cart/Index" class="btn btn-cc btn-cc-ghost position-relative px-3">
+                                <i class="fas fa-shopping-bag"></i>
+                                @await Component.InvokeAsync("CartBadge")
+                            </a>
+                            <a href="/" class="btn btn-cc btn-cc-dark py-2 px-4" style="font-size: 0.75rem;">LOGOUT</a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div style="padding-top: 100px;">
+                <main role="main" class="pb-3">
+                    @RenderBody()
+                </main>
+            </div>
+
+            <footer class="footer-cc">
+                <div class="container text-center">
+                    <h4 class="mb-4 display-font">Cozy Comfort.</h4>
+                    <div class="d-flex justify-content-center gap-4 mb-5 text-muted small text-uppercase fw-bold">
+                        <a href="#" class="text-reset">Collection</a>
+                        <a href="#" class="text-reset">About</a>
+                        <a href="#" class="text-reset">Terms</a>
+                        <a href="#" class="text-reset">Privacy</a>
+                    </div>
+                    <p class="opacity-50 small mb-0">&copy; 2026 Cozy Comfort Textiles. All rights reserved.</p>
+                </div>
+            </footer>
+        }
+    }
+    else
+    {
+        /* -------------------------------------------------------------------------- */
+        /*                          C. LANDING PAGE (Layout=null usually)             */
+        /* -------------------------------------------------------------------------- */
+        @RenderBody()
     }
 
-    <main role="main" class="pb-5">
-        @RenderBody()
-    </main>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
-
 </html>

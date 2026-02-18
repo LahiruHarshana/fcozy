@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using CozyService.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace CozyService.Controllers;
 
@@ -7,15 +8,20 @@ namespace CozyService.Controllers;
 [Route("api/[controller]")]
 public class ProductsController : ControllerBase
 {
-    [HttpGet]
-    public IActionResult GetAllProducts()
+    private readonly CozyDbContext _context;
+
+    public ProductsController(CozyDbContext context)
     {
-        // නිදසුනක් ලෙස දත්ත කිහිපයක්
-        var products = new List<Product>
-        {
-            new Product { Id = 1, ModelName = "Premium Wool", Material = "Wool", StockLevel = 150 },
-            new Product { Id = 2, ModelName = "Summer Breeze", Material = "Cotton", StockLevel = 80 }
-        };
+        _context = context;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetAllProducts()
+    {
+        var products = await _context.Set<Product>()
+            .AsNoTracking()
+            .ToListAsync();
+
         return Ok(products);
     }
 }

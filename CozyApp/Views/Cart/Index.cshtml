@@ -1,116 +1,135 @@
 @model List<CozyComfortApp.Models.CartItem>
+
 @{
     ViewData["Title"] = "Your Bag";
 }
 
-<div class="container mt-5 pt-5 pb-5">
-    <div class="text-start mb-5 border-start border-dark border-4 ps-4">
-        <h1 class="fw-bold display-4" style="font-family: 'Playfair Display', serif;">Curated Bag</h1>
-        <p class="text-muted text-uppercase small tracking-widest">Selected Items for Fulfillment</p>
-    </div>
-
+<div class="container py-5">
     <div class="row g-5">
-        <div class="col-lg-8">
-            @if (Model != null && Model.Any())
+        <!-- Cart Items Column -->
+        <div class="col-lg-8 animate-in">
+            <h1 class="display-font mb-4 position-relative ps-3 border-start border-3 border-primary">
+                Your Bag
+                <span class="d-block text-muted h6 mt-2 font-sans opacity-75">
+                    @Model.Sum(x => x.Quantity) items ready for checkout
+                </span>
+            </h1>
+
+            @if (Model.Any())
             {
                 <div class="d-flex flex-column gap-3">
                     @foreach (var item in Model)
                     {
-                        <div class="card border-0 shadow-sm rounded-4 overflow-hidden position-relative item-card" style="background: #ffffff;">
+                        <div class="card card-cc border-0 shadow-sm overflow-hidden item-card-cc">
                             <div class="row g-0 align-items-center">
-                                <div class="col-md-3">
-                                    <div class="p-3">
-                                        <img src="/images/blanket-placeholder.jpg" class="img-fluid rounded-4 shadow-sm" alt="Product" style="object-fit: cover; height: 120px; width: 100%;">
-                                    </div>
+                                <!-- Image Thumbnail -->
+                                <div class="col-3 col-md-2 bg-light d-flex align-items-center justify-content-center overflow-hidden" style="height: 120px;">
+                                    @if (!string.IsNullOrEmpty(item.ImageName))
+                                    {
+                                        <img src="/images/@item.ImageName" alt="@item.ProductName" class="w-100 h-100 object-fit-cover" />
+                                    }
+                                    else
+                                    {
+                                        <i class="fas fa-box-open fa-2x text-tertiary opacity-50"></i>
+                                    }
                                 </div>
-                                <div class="col-md-6 p-4">
-                                    <h5 class="fw-bold text-dark mb-1">@item.ProductName</h5>
-                                    <p class="text-muted small mb-2">Ref Code: CC-@item.ProductName.Substring(0, 3).ToUpper()</p>
-                                    <div class="d-flex align-items-center gap-2 mt-3">
-                                        <span class="small fw-bold text-muted">QUANTITY</span>
-                                        <span class="badge bg-dark text-white rounded-pill px-3 py-2">@item.Quantity</span>
+                                
+                                <!-- Details -->
+                                <div class="col-9 col-md-10 p-4">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <h5 class="fw-bold mb-1 display-font">@item.ProductName</h5>
+                                            <p class="text-secondary small mb-2">Unit Price: @item.UnitPrice.ToString("N2")</p>
+                                            <div class="badge badge-cc-primary">Qty: @item.Quantity</div>
+                                        </div>
+                                        <div class="text-end">
+                                            <p class="h5 fw-bold text-primary mb-1">
+                                                LKR @((item.UnitPrice * item.Quantity).ToString("N2"))
+                                            </p>
+                                            <form asp-action="RemoveFromCart" method="post" class="d-inline">
+                                                <input type="hidden" name="productId" value="@item.ProductId" />
+                                                <button type="submit" class="btn btn-link text-danger p-0 small text-decoration-none hover-opacity">
+                                                    <i class="fas fa-trash-alt me-1"></i> Remove
+                                                </button>
+                                            </form>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="col-md-3 p-4 text-md-end">
-                                    <small class="text-muted d-block mb-1">UNIT: LKR @item.UnitPrice.ToString("N2")</small>
-                                    <h4 class="fw-bold mb-0">LKR @((item.UnitPrice * item.Quantity).ToString("N2"))</h4>
                                 </div>
                             </div>
-                            <div class="item-hover-border"></div>
                         </div>
                     }
+                </div>
+
+                <div class="mt-4">
+                    <a href="/Home/Store" class="text-secondary small fw-bold hover-primary">
+                        <i class="fas fa-arrow-left me-2"></i> Continue Shopping
+                    </a>
                 </div>
             }
             else
             {
-                <div class="text-center py-5 rounded-5 border-2 border-dashed bg-white">
-                    <div class="mb-4 opacity-25">
-                        <i class="fas fa-shopping-basket fa-4x text-dark"></i>
+                <div class="text-center py-5">
+                    <div class="bg-light rounded-circle d-inline-flex p-4 mb-4">
+                        <i class="fas fa-shopping-bag fa-3x text-tertiary"></i>
                     </div>
-                    <h3 class="fw-bold text-dark">Your bag is empty</h3>
-                    <p class="text-muted mb-4">You haven't added any premium pieces yet.</p>
-                    <a href="/Home/Store" class="btn btn-dark rounded-pill px-5 py-3 fw-bold">START BROWSING</a>
+                    <h3 class="display-font text-muted">Your bag is empty.</h3>
+                    <p class="text-secondary mb-4">Looks like you haven't discovered our premium collection yet.</p>
+                    <a href="/Home/Store" class="btn btn-cc btn-cc-primary">Browse Collection</a>
                 </div>
             }
         </div>
 
-        <div class="col-lg-4">
-            <div class="card border-0 shadow-lg p-4 rounded-5 sticky-top" style="top: 100px; background: #000; color: #fff;">
-                <div class="card-body">
-                    <h4 class="fw-bold mb-4" style="font-family: 'Playfair Display', serif;">Bag Summary</h4>
-                    
-                    <div class="d-flex justify-content-between mb-3">
-                        <span class="opacity-50">Items Total</span>
-                        <span class="fw-bold">LKR @ViewBag.GrandTotal.ToString("N2")</span>
-                    </div>
-                    <div class="d-flex justify-content-between mb-3">
-                        <span class="opacity-50">Shipping Fee</span>
-                        <span class="text-success fw-bold">COMPLIMENTARY</span>
-                    </div>
-                    <div class="d-flex justify-content-between mb-4">
-                        <span class="opacity-50">Tax Estimate</span>
-                        <span class="fw-bold">LKR 0.00</span>
-                    </div>
-                    
-                    <div class="my-4 pt-4 border-top border-secondary">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <span class="h5 fw-bold mb-0">Total Amount</span>
-                            <span class="h3 fw-bold mb-0" style="color: #d4af37;">LKR @ViewBag.GrandTotal.ToString("N2")</span>
-                        </div>
-                    </div>
+        <!-- Summary Column -->
+        <div class="col-lg-4 animate-in delay-1">
+            <div class="card border-0 shadow-lg p-4 rounded-4 position-sticky top-0" style="background: linear-gradient(135deg, var(--bg-dark-alt), #1a1032); color: #fff; z-index: 10;">
+                <h4 class="display-font mb-4 text-white">Order Summary</h4>
+                
+                <div class="d-flex justify-content-between mb-3 text-white-50 small">
+                    <span>Subtotal</span>
+                    <span>LKR @Model.Sum(x => x.UnitPrice * x.Quantity).ToString("N2")</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3 text-white-50 small">
+                    <span>Shipping Estimate</span>
+                    <span>Calculated at checkout</span>
+                </div>
+                
+                <hr class="border-secondary opacity-25 my-4">
+                
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <span class="h5 mb-0 fw-bold">Total</span>
+                    <span class="h4 mb-0 fw-bold text-secondary">LKR @Model.Sum(x => x.UnitPrice * x.Quantity).ToString("N2")</span>
+                </div>
 
-                    @if (Model != null && Model.Any())
+                <div class="d-grid gap-3">
+                    @if (Model.Any())
                     {
-                        <div class="mt-5 d-grid gap-3">
-                            <a asp-action="GetQuotations" class="btn btn-gold py-3 rounded-pill fw-bold text-uppercase tracking-widest" style="background: #d4af37; color: #000; border: none;">
-                                ANALYZE QUOTATIONS <i class="fas fa-chart-line ms-2"></i>
-                            </a>
-                            <a href="/Home/Store" class="btn btn-outline-light py-3 rounded-pill fw-bold border-0 opacity-50 small">
-                                <i class="fas fa-arrow-left me-2"></i> EDIT SELECTION
-                            </a>
-                        </div>
+                        <a asp-action="GetQuotations" class="btn btn-cc btn-cc-primary w-100 py-3 shadow-glow">
+                            ANALYZE QUOTATIONS <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    }
+                    else
+                    {
+                         <button class="btn btn-cc btn-cc-ghost w-100 py-3 text-white-50" disabled>
+                            Start Shopping First
+                        </button>
                     }
                 </div>
+                
+                <div class="mt-4 text-center small opacity-50">
+                    <i class="fas fa-lock me-1"></i> Secure Checkout
+                </div>
             </div>
-            
-            <div class="mt-4 p-4 rounded-4 bg-white border shadow-sm">
-                <div class="d-flex align-items-center">
-                    <i class="fas fa-shield-alt text-dark me-3 fa-lg"></i>
+
+            <!-- Security Badge -->
+            <div class="card card-cc border-0 shadow-sm mt-4 p-3 animate-in delay-2">
+                <div class="d-flex align-items-center gap-3">
+                    <i class="fas fa-shield-alt fa-2x text-secondary opacity-50"></i>
                     <div>
-                        <h6 class="mb-0 fw-bold">Secure Fulfillment</h6>
-                        <small class="text-muted">Verified Distributors Only</small>
+                        <p class="mb-0 fw-bold small">Buyer Protection</p>
+                        <p class="mb-0 text-muted x-small">Full refund if not as described.</p>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-<style>
-    .tracking-widest { letter-spacing: 0.2rem; }
-    .item-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-    .item-card:hover { transform: translateX(10px); box-shadow: 0 10px 30px rgba(0,0,0,0.08) !important; }
-    .item-hover-border { position: absolute; left: 0; top: 0; height: 100%; width: 4px; background: #000; opacity: 0; transition: 0.3s; }
-    .item-card:hover .item-hover-border { opacity: 1; }
-    .btn-gold:hover { background: #fff !important; color: #000 !important; transform: scale(1.02); }
-</style>

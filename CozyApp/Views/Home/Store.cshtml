@@ -1,203 +1,123 @@
-@model List<CozyComfortApp.Models.Product>
-
+@model IEnumerable<CozyComfortApp.Models.Product>
 @{
     ViewData["Title"] = "The Collection";
 }
 
-<div class="store-wrapper">
-    <div class="container mt-0 pt-5 pb-5">
+<div class="container-fluid px-0">
+    <!-- Hero Section -->
+    <div class="position-relative py-5 mb-5 text-center bg-gradient-primary text-white overflow-hidden" style="border-radius: 0 0 var(--radius-xl) var(--radius-xl);">
+        <div class="position-relative z-index-2 py-4">
+            <span class="badge badge-cc-primary mb-3 text-white border border-white-50">New Season 2026</span>
+            <h1 class="display-font display-3 mb-3">The Collection</h1>
+            <p class="lead opacity-75 mb-4 mx-auto" style="max-width: 600px;">
+                Artisanal blankets and premium textiles designed for the modern sanctuary. Ethically sourced, luxuriously crafted.
+            </p>
+            
+            <!-- Search Bar -->
+            <div class="mx-auto position-relative" style="max-width: 500px;">
+                <input type="text" id="searchInput" class="form-control form-control-lg border-0 shadow-lg rounded-pill ps-5 py-3" placeholder="Search the collection...">
+                <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-4 text-tertiary"></i>
+            </div>
+        </div>
         
+        <!-- Decoration -->
+        <div class="position-absolute top-0 start-0 w-100 h-100 opacity-10" style="background: radial-gradient(circle at 20% 150%, white 0%, transparent 50%); pointer-events: none;"></div>
+    </div>
+
+    <div class="container pb-5">
         @if (TempData["SuccessMessage"] != null)
         {
-            <div class="alert alert-glass border-0 rounded-4 shadow-lg mb-5 p-3 d-flex align-items-center animate-pop" role="alert">
-                <i class="fas fa-check-circle text-gold me-3"></i>
-                <span class="small fw-bold text-white">@TempData["SuccessMessage"]</span>
-                <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="alert"></button>
+            <div class="alert bg-success bg-opacity-10 border-0 text-success rounded-3 mb-4 d-flex align-items-center animate-in">
+                <i class="fas fa-check-circle me-2"></i> @TempData["SuccessMessage"]
             </div>
         }
 
-        <div class="row align-items-center mb-5 mt-4">
-            <div class="col-md-6 text-start text-white">
-                <h4 class="text-gold text-uppercase mb-2" style="letter-spacing: 5px; font-size: 0.8rem;">Cozy Comfort Exclusive</h4>
-                <h1 class="display-3 fw-bold mb-0" style="font-family: 'Playfair Display', serif;">The Collection</h1>
-                <p class="opacity-75 small text-uppercase mt-2" style="letter-spacing: 3px;">Artisanal Blankets for Premium Living</p>
-            </div>
-            <div class="col-md-6 mt-4 mt-md-0">
-                <form asp-action="Store" method="get" class="search-glass p-2 rounded-pill d-flex">
-                    <input type="text" name="searchString" class="form-control border-0 bg-transparent px-4 shadow-none text-white"
-                           placeholder="Search our luxury pieces..." value="@ViewData["CurrentFilter"]">
-                    <button type="submit" class="btn btn-gold rounded-pill px-4">
-                        <i class="fas fa-search"></i>
-                    </button>
-                </form>
-            </div>
-        </div>
-
-        <div class="row g-4">
-            @if (Model != null && Model.Any())
+        <!-- Product Grid -->
+        <div class="row g-4" id="productGrid">
+            @foreach (var item in Model)
             {
-                foreach (var item in Model)
-                {
-                    <div class="col-lg-4 col-md-6">
-                        <div class="card h-100 product-card-glass border-0 rounded-5 overflow-hidden">
-                            <div class="img-container">
-                                <img src="/images/@item.ImageName" class="card-img-top" alt="@item.Name">
-                                <div class="overlay-glass">
-                                    <a href="/Home/Details" class="btn btn-light btn-sm rounded-pill px-4 fw-bold">View Details</a>
+                <div class="col-sm-6 col-lg-4 col-xl-3 product-item animate-in">
+                    <div class="card card-cc h-100 border-0 shadow-sm">
+                        <!-- Image Container -->
+                        <div class="position-relative overflow-hidden bg-light" style="height: 320px; border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
+                            @if (!string.IsNullOrEmpty(item.ImageName))
+                            {
+                                <img src="/images/@item.ImageName" class="w-100 h-100 object-fit-cover transition-transform" alt="@item.Name" style="transition: transform 0.6s var(--ease-out);">
+                            }
+                            else
+                            {
+                                <div class="w-100 h-100 d-flex align-items-center justify-content-center bg-secondary bg-opacity-10 text-secondary">
+                                    <i class="fas fa-image fa-2x opacity-50"></i>
                                 </div>
-                                @if (item.StockQuantity > 0)
-                                {
-                                    <span class="stock-badge">AVAILABLE</span>
-                                }
+                            }
+                            
+                            <!-- Hover Overlay -->
+                            <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-25 opacity-0 hover-opacity-100 d-flex align-items-center justify-content-center transition-all">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-light rounded-pill px-4 py-2 fw-bold transform-scale">
+                                    View Details
+                                </a>
                             </div>
-                            <div class="card-body p-4 text-center">
-                                <h5 class="fw-bold text-white mb-2" style="font-family: 'Playfair Display', serif; font-size: 1.4rem;">@item.Name</h5>
-                                <div class="gold-divider mx-auto mb-3"></div>
-                                <p class="text-gold small fw-bold mb-4" style="letter-spacing: 1px;">QUOTATION BASIS</p>
-                                
-                                <form asp-controller="Cart" asp-action="AddToCart" method="post">
-                                    <input type="hidden" name="productId" value="@item.Id" />
-                                    <input type="hidden" name="productName" value="@item.Name" />
-                                    <input type="hidden" name="price" value="@item.Price" />
 
-                                    <div class="d-flex gap-2 justify-content-center">
-                                        <div class="qty-wrapper">
-                                            <input type="number" name="quantity" value="1" min="1" max="@item.StockQuantity"
-                                                   class="form-control text-center shadow-none"
-                                                   style="width: 70px;">
-                                        </div>
-                                        <button type="submit" class="btn btn-gold-action rounded-pill w-100 fw-bold" @(item.StockQuantity <= 0 ? "disabled" : "")>
-                                            <i class="fas fa-shopping-bag me-2"></i> ADD TO BAG
-                                        </button>
-                                    </div>
+                            <!-- Badge -->
+                            <span class="position-absolute top-0 start-0 m-3 badge badge-cc-success shadow-sm">
+                                In Stock: @item.StockQuantity
+                            </span>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="card-body p-4 d-flex flex-column">
+                            <h5 class="card-title display-font mb-1 text-truncate">@item.Name</h5>
+                            <p class="text-secondary small mb-3 text-truncate" style="opacity: 0.8;">Premium @item.Name</p>
+                            
+                            <div class="mt-auto">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <span class="h5 mb-0 fw-bold text-primary">LKR @item.Price.ToString("N2")</span>
+                                    <span class="small text-muted text-decoration-line-through">LKR @((item.Price * 1.2m).ToString("N2"))</span>
+                                </div>
+
+                                <form asp-controller="Cart" asp-action="AddToCart" method="post" class="d-flex gap-2">
+                                    <input type="hidden" name="productId" value="@item.Id" />
+                                    <input type="number" name="quantity" value="1" min="1" max="@item.StockQuantity" class="form-control rounded-pill text-center border-0 bg-light fw-bold" style="width: 70px;">
+                                    <button type="submit" class="btn btn-cc btn-cc-dark w-100 py-2 rounded-pill small">
+                                        <i class="fas fa-shopping-bag me-1"></i> Add
+                                    </button>
                                 </form>
                             </div>
                         </div>
                     </div>
-                }
+                </div>
             }
         </div>
     </div>
 </div>
 
-<style>
-    /* Background Image & Overlay */
-    .store-wrapper {
-        background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1551298370-9d3d5a3e2882?auto=format&fit=crop&q=80&w=2000'); /* Luxury Fabric/Interior Image */
-        background-attachment: fixed;
-        background-size: cover;
-        background-position: center;
-        min-height: 100vh;
-    }
+@section Scripts {
+    <script>
+        // Simple search filter
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            let filter = this.value.toLowerCase();
+            let items = document.querySelectorAll('.product-item');
+            
+            items.forEach(function(item) {
+                let text = item.textContent.toLowerCase();
+                item.style.display = text.includes(filter) ? '' : 'none';
+            });
+        });
 
-    .text-gold { color: #d4af37 !important; }
-
-    /* Search Bar Glassmorphism */
-    .search-glass {
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    /* Product Card Glassmorphism */
-    .product-card-glass {
-        background: rgba(255, 255, 255, 0.05) !important;
-        backdrop-filter: blur(15px);
-        border: 1px solid rgba(255, 255, 255, 0.1) !important;
-        transition: 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
-    }
-
-    .product-card-glass:hover {
-        transform: translateY(-15px);
-        background: rgba(255, 255, 255, 0.08) !important;
-        box-shadow: 0 40px 80px rgba(0,0,0,0.5);
-    }
-
-    .img-container {
-        position: relative;
-        height: 380px;
-        overflow: hidden;
-    }
-
-    .img-container img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: 0.8s;
-    }
-
-    .product-card-glass:hover .img-container img {
-        transform: scale(1.1);
-    }
-
-    .overlay-glass {
-        position: absolute;
-        top: 0; left: 0; width: 100%; height: 100%;
-        background: rgba(0,0,0,0.3);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0;
-        transition: 0.4s;
-    }
-
-    .product-card-glass:hover .overlay-glass { opacity: 1; }
-
-    .stock-badge {
-        position: absolute;
-        top: 20px; right: 20px;
-        background: #d4af37;
-        color: black;
-        font-size: 0.65rem;
-        font-weight: 900;
-        padding: 5px 15px;
-        border-radius: 50px;
-        letter-spacing: 2px;
-    }
-
-    .gold-divider {
-        width: 40px;
-        height: 2px;
-        background: #d4af37;
-    }
-
-    .btn-gold {
-        background: #d4af37;
-        color: black;
-        border: none;
-        transition: 0.3s;
-    }
-
-    .btn-gold-action {
-        background: #d4af37;
-        color: black;
-        border: none;
-        padding: 12px;
-        transition: 0.4s;
-    }
-
-    .btn-gold-action:hover {
-        background: white;
-        transform: scale(1.02);
-    }
-
-    .qty-wrapper input {
-        background: rgba(255,255,255,0.1) !important;
-        border: none !important;
-        color: white !important;
-        border-radius: 50px !important;
-        height: 100%;
-    }
-
-    .alert-glass {
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    @@keyframes pop {
-        0% { transform: scale(0.9); opacity: 0; }
-        100% { transform: scale(1); opacity: 1; }
-    }
-    .animate-pop { animation: pop 0.4s ease-out; }
-</style>
+        // Hover effect for image zoom
+        document.querySelectorAll('.card-cc').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const img = card.querySelector('img');
+                if(img) img.style.transform = 'scale(1.1)';
+                const overlay = card.querySelector('.hover-opacity-100');
+                if(overlay) overlay.style.opacity = '1';
+            });
+            card.addEventListener('mouseleave', () => {
+                const img = card.querySelector('img');
+                if(img) img.style.transform = 'scale(1)';
+                const overlay = card.querySelector('.hover-opacity-100');
+                if(overlay) overlay.style.opacity = '0';
+            });
+        });
+    </script>
+}

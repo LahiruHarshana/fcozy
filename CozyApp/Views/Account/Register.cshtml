@@ -2,139 +2,142 @@
 @{
     Layout = null;
 }
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
-    <title>Join Us | Cozy Comfort</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Join Us - Cozy Comfort</title>
+    
+    <!-- Design System Imports -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="~/css/theme.css" />
+
     <style>
-            body {
-                background: #fdfdfd;
-                font-family: 'Outfit', sans-serif;
-                min-height: 100vh;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-            .reg-container {
-                display: flex;
-                background: #fff;
-                border-radius: 50px;
-                overflow: hidden;
-                box-shadow: 0 50px 100px rgba(0, 0, 0, 0.05);
-                max-width: 900px;
-                width: 100%;
-                border: 1px solid #f0f0f0;
-            }
-            .reg-info {
-                background: #1a1a1a;
-                color: #fff;
-                padding: 60px;
-                width: 40%;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-            }
-            .reg-form-side {
-                padding: 60px;
-                width: 60%;
-            }
-            .form-control {
-                border-radius: 12px;
-                background: #f8f9fa;
-                border: 1px solid #f0f0f0;
-                padding: 12px 18px;
-                margin-bottom: 5px;
-                /* Spacing adjusted for validation message */
-            }
+        body {
+            background: var(--bg-page);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
 
-            .form-control:focus {
-                background: #fff;
-                border-color: #d4af37;
-                box-shadow: none;
-            }
+        .register-card {
+            background: var(--bg-surface);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            display: flex;
+            max-width: 900px;
+            width: 100%;
+            margin: 20px;
+        }
 
-            /* Validation Message Styling */
-            .text-danger {
-                font-size: 0.75rem;
-                margin-bottom: 10px;
-                display: block;
-                font-weight: 500;
-            }
+        .brand-panel {
+            flex: 0.6;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: #fff;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
 
-            .btn-create {
-                background: #1a1a1a;
-                color: #fff;
-                border: none;
-                border-radius: 12px;
-                padding: 15px;
-                font-weight: 600;
-                width: 100%;
-                margin-top: 10px;
-                transition: 0.3s;
-            }
+        .brand-panel::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
 
-            .btn-create:hover {
-                background: #d4af37;
-                transform: translateY(-3px);
-            }
+        @@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .form-panel {
+            flex: 1;
+            padding: 60px;
+        }
+
+        .role-badge {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-top: 20px;
+        }
     </style>
 </head>
-
 <body>
-    <div class="reg-container">
-        <div class="reg-info text-center">
-            <h1 class="fw-bold">Cozy.</h1>
-            <p class="opacity-50 mt-3 small">Be part of the most exclusive lifestyle network in the country.</p>
-            <div class="mt-5">
-                <span class="badge rounded-pill border border-secondary px-3 py-2 text-uppercase">Role:
-                    @Model.Role</span>
-                </div>
+    <div class="register-card animate-in">
+        <div class="brand-panel">
+            <h1 class="display-font mb-2" style="position:relative; z-index:2;">Cozy.</h1>
+            <p style="opacity:0.8; position:relative; z-index:2;">Be part of the most exclusive lifestyle network in the country.</p>
+            <div style="position:relative; z-index:2;">
+                <span class="role-badge">Role: @Model.Role</span>
             </div>
-            <div class="reg-form-side">
-                <h3 class="fw-bold mb-4">Create Account</h3>
+        </div>
 
-                <form asp-action="Register" method="post">
-                    <input type="hidden" asp-for="Role" />
+        <div class="form-panel">
+            <h2 class="display-font mb-4">Create Account</h2>
+            
+            <form asp-action="Register" method="post">
+                <input type="hidden" asp-for="Role" />
 
-                    <div class="row">
-                        <div class="col-6">
-                            <input asp-for="FirstName" class="form-control" placeholder="First Name">
-                                <span asp-validation-for="FirstName" class="text-danger"></span>
-                            </div>
-                            <div class="col-6">
-                                <input asp-for="LastName" class="form-control" placeholder="Last Name">
-                                    <span asp-validation-for="LastName" class="text-danger"></span>
-                                </div>
-                            </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold text-secondary-color">FIRST NAME</label>
+                        <input asp-for="FirstName" class="input-cc" placeholder="John">
+                        <span asp-validation-for="FirstName" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-bold text-secondary-color">LAST NAME</label>
+                        <input asp-for="LastName" class="input-cc" placeholder="Doe">
+                        <span asp-validation-for="LastName" class="text-danger small"></span>
+                    </div>
+                </div>
 
-                            <input asp-for="Email" class="form-control" placeholder="Email Address">
-                                <span asp-validation-for="Email" class="text-danger"></span>
+                <div class="mb-3">
+                    <label class="form-label small fw-bold text-secondary-color">EMAIL ADDRESS</label>
+                    <input asp-for="Email" class="input-cc" placeholder="name@company.com">
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
 
-                                <input asp-for="Password" type="password" class="form-control" placeholder="Password">
-                                    <span asp-validation-for="Password" class="text-danger"></span>
+                <div class="mb-4">
+                    <label class="form-label small fw-bold text-secondary-color">PASSWORD</label>
+                    <input asp-for="Password" type="password" class="input-cc" placeholder="••••••••">
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label small fw-bold text-secondary-color">CONFIRM PASSWORD</label>
+                    <input asp-for="ConfirmPassword" type="password" class="input-cc" placeholder="••••••••">
+                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                </div>
 
-                                    <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Confirm Password">
-                                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                <button type="submit" class="btn btn-cc btn-cc-dark w-100 py-3 shadow-md">CREATE ACCOUNT</button>
+            </form>
 
-                                        <button type="submit" class="btn btn-create">SIGN UP</button>
-                                    </form>
-
-                                    <div class="text-center mt-4 small">
-                                        <p>Already have an account? <a href="/Account/Login"
-                                                                           class="text-dark fw-bold text-decoration-none">Login</a></p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-                                <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
-                                <script
-                                src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
-                            </body>
-
-                        </html>
+            <div class="text-center mt-4 small">
+                <span class="text-secondary-color">Already have an account?</span>
+                <a href="/Account/Login" class="fw-bold ms-1">Login here</a>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>

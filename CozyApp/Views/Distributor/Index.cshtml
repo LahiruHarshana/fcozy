@@ -1,61 +1,129 @@
-@model IEnumerable<CozyComfortApp.Models.Order>
-<div class="container-fluid mt-5 px-4">
-    <div
-        class="d-flex justify-content-between align-items-center mb-5 p-4 rounded-5 shadow @ViewBag.ThemeColor text-white">
-        <h1 class="fw-bold mb-0" style="font-family: 'Playfair Display', serif;">@ViewBag.DistributorName</h1>
-        <div class="text-end">
-            <span class="badge bg-white text-dark rounded-pill px-3 py-2">ENCRYPTED PORTAL</span>
+@model IEnumerable<CozyComfortApp.Models.Product>
+
+@{
+    ViewData["Title"] = "Distributor Dashboard";
+}
+
+<div class="container-fluid py-4 px-4">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert bg-success bg-opacity-10 border-0 text-success rounded-3 mb-4 d-flex align-items-center animate-in">
+            <i class="fas fa-check-circle me-2"></i> @TempData["SuccessMessage"]
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert bg-danger bg-opacity-10 border-0 text-danger rounded-3 mb-4 d-flex align-items-center animate-in">
+            <i class="fas fa-exclamation-circle me-2"></i> @TempData["Error"]
+        </div>
+    }
+
+    <!-- Welcome Header -->
+    <div class="d-flex justify-content-between align-items-center mb-5 animate-in">
+        <div>
+            <h1 class="display-font display-5 mb-1">Dashboard Overview</h1>
+            <p class="text-secondary mb-0">Welcome back, <span class="fw-bold text-primary">@User.Identity.Name</span></p>
+        </div>
+        <div class="d-flex gap-3">
+             <button class="btn btn-cc btn-cc-outline rounded-circle p-3 shadow-sm"><i class="fas fa-sync-alt"></i></button>
+             <button class="btn btn-cc btn-cc-dark shadow-lg"><i class="fas fa-download me-2"></i> Export Report</button>
         </div>
     </div>
 
-    <div class="row g-4 mb-5 text-center">
-        @* Explicitly define the object array to fix the error *@
-        @{
-            var stats = new dynamic[] {
-                new { Label = "Pending Orders", Value = Model.Count().ToString(), Icon = "fa-inbox" },
-                new { Label = "Factory Sync", Value = ViewBag.PendingRequests.ToString(), Icon = "fa-industry" },
-                new { Label = "System Health", Value = "OK", Icon = "fa-heartbeat" }
-            };
-        }
+    <!-- Stat Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4 animate-in delay-1">
+            <div class="card card-cc border-0 p-4 h-100 position-relative overflow-hidden">
+                <div class="d-flex justify-content-between mb-4">
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-circle text-primary">
+                        <i class="fas fa-box-open fa-lg"></i>
+                    </div>
+                    <span class="badge badge-cc-primary">PENDING</span>
+                </div>
+                <!-- Hardcoded stat for visual demo, would come from ViewModel ideally -->
+                <h2 class="display-4 fw-bold mb-1">12</h2>
+                <p class="text-secondary small mb-0">Orders awaiting dispatch</p>
+                <div class="progress mt-3" style="height: 4px;">
+                    <div class="progress-bar bg-primary" style="width: 45%"></div>
+                </div>
+            </div>
+        </div>
 
-        @foreach (var item in stats)
+        <div class="col-md-4 animate-in delay-2">
+             <div class="card card-cc border-0 p-4 h-100 position-relative overflow-hidden">
+                <div class="d-flex justify-content-between mb-4">
+                    <div class="bg-secondary bg-opacity-10 p-3 rounded-circle text-secondary">
+                        <i class="fas fa-industry fa-lg"></i>
+                    </div>
+                    <span class="badge badge-cc-success">SYNCED</span>
+                </div>
+                <h2 class="display-4 fw-bold mb-1">5</h2>
+                <p class="text-secondary small mb-0">Factory shipments incoming</p>
+                 <div class="progress mt-3" style="height: 4px;">
+                    <div class="progress-bar bg-secondary" style="width: 70%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 animate-in delay-3">
+             <div class="card card-cc border-0 p-4 h-100 position-relative overflow-hidden">
+                <div class="d-flex justify-content-between mb-4">
+                    <div class="bg-success bg-opacity-10 p-3 rounded-circle text-success">
+                        <i class="fas fa-heartbeat fa-lg"></i>
+                    </div>
+                    <span class="badge badge-cc-success">OPTIMAL</span>
+                </div>
+                <h2 class="display-4 fw-bold mb-1">98%</h2>
+                <p class="text-secondary small mb-0">System Health Score</p>
+                 <div class="progress mt-3" style="height: 4px;">
+                    <div class="progress-bar bg-success" style="width: 98%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inventory Operations -->
+    <h4 class="display-font mb-4 animate-in">Inventory Operations</h4>
+    <div class="row g-4">
+        @foreach (var item in Model)
         {
-            <div class="col-md-4">
-                <div class="card border-0 shadow-sm p-5 rounded-5 bg-white h-100">
-                    <div class="mb-3 text-muted opacity-50"><i class="fas @item.Icon fa-2x"></i></div>
-                    <h5 class="text-muted small text-uppercase fw-bold">@item.Label</h5>
-                    <h1 class="fw-bold display-4 mb-0">@item.Value</h1>
+            <div class="col-xl-4 col-lg-6 animate-in">
+                <div class="card card-cc border-0 p-0 h-100 d-flex flex-row align-items-stretch overflow-hidden">
+                    <div class="bg-light p-4 d-flex align-items-center justify-content-center" style="width: 100px;">
+                        @if (!string.IsNullOrEmpty(item.ImageName)) {
+                             <img src="/images/@item.ImageName" class="w-100 h-100 object-fit-cover rounded-3" alt="">
+                        } else {
+                             <i class="fas fa-box text-tertiary fa-2x"></i>
+                        }
+                    </div>
+                    <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                         <div class="d-flex justify-content-between align-items-start mb-2">
+                             <h6 class="fw-bold mb-0 text-truncate" style="max-width: 150px;">@item.Name</h6>
+                             @if(item.StockQuantity < 10) {
+                                 <span class="badge badge-cc-danger">LOW</span>
+                             } else {
+                                 <span class="badge badge-cc-success">OK</span>
+                             }
+                         </div>
+                         
+                         <div class="d-flex justify-content-between align-items-end">
+                             <div>
+                                 <div class="small text-muted text-uppercase fw-bold" style="font-size: 0.65rem;">Available Stock</div>
+                                 <div class="h4 mb-0 fw-bold">@item.StockQuantity <span class="text-muted fs-6 fw-normal">units</span></div>
+                             </div>
+                             
+                             <form asp-action="RefillStock" method="post" class="d-flex gap-2">
+                                <input type="hidden" name="productId" value="@item.Id" />
+                                <input type="number" name="quantity" class="form-control form-control-sm rounded-pill text-center border-0 bg-light" value="50" style="width: 60px;">
+                                <button type="submit" class="btn btn-cc btn-cc-outline py-1 px-3" style="font-size: 0.7rem;">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                             </form>
+                         </div>
+                    </div>
                 </div>
             </div>
         }
     </div>
-
-    <div class="card border-0 shadow-lg rounded-5 bg-white p-5">
-        <h4 class="fw-bold mb-4">Inventory Operations</h4>
-        <div class="row g-3">
-            @if (ViewBag.Inventory != null)
-            {
-                foreach (var item in (IEnumerable<CozyComfortApp.Models.Product>)ViewBag.Inventory)
-                {
-                    <div class="col-md-6">
-                        <div class="p-4 rounded-4 border-0 bg-light d-flex justify-content-between align-items-center shadow-sm">
-                            <div>
-                                <p class="mb-1 fw-bold text-dark">@item.Name</p>
-                                <span class="badge @(item.StockQuantity < 10 ? "bg-danger" : "bg-dark") rounded-pill px-3">Units:
-                                    @item.StockQuantity</span>
-                                </div>
-                                <form asp-action="SendFactoryRequest" method="post" class="d-flex gap-2">
-                                    <input type="hidden" name="productId" value="@item.Id" />
-                                    <input type="hidden" name="productName" value="@item.Name" />
-                                    <input type="number" name="qty" class="form-control text-center rounded-pill shadow-none"
-                                           style="width:75px" value="10" />
-                                    <button type="submit" class="btn btn-outline-danger rounded-pill px-3"><i
-                                        class="fas fa-plus"></i></button>
-                                    </form>
-                                </div>
-                            </div>
-                        }
-                    }
-                </div>
-            </div>
-        </div>
+</div>

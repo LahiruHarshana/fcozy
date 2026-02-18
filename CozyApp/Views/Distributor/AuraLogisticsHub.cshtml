@@ -1,83 +1,93 @@
 @model IEnumerable<CozyComfortApp.Models.Order>
-<div class="container-fluid mt-5 px-4">
-    <div class="d-flex justify-content-between align-items-center mb-5 p-4 rounded-5 shadow-lg bg-dark text-white"
-         style="border-right: 8px solid #d4af37;">
+
+@{
+    ViewData["Title"] = "Aura Logistics Hub";
+}
+
+<div class="container-fluid py-4 px-4">
+    <div class="d-flex align-items-center mb-5 animate-in">
+        <div class="bg-primary text-white rounded-circle p-3 me-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+            <i class="fas fa-truck-fast fa-lg"></i>
+        </div>
         <div>
-            <h1 class="fw-bold mb-0" style="font-family: 'Playfair Display', serif; letter-spacing: 2px;">AURA LOGISTICS
-            </h1>
-            <p class="small text-uppercase opacity-50 mb-0">Direct Fulfillment Center</p>
+            <h1 class="display-font display-5 mb-0">Aura Logistics Hub</h1>
+            <p class="text-secondary mb-0 opacity-75">North American Distribution Center • ID: AURA-NA-01</p>
         </div>
-        <div class="text-end">
-            <span class="badge rounded-pill px-3 py-2" style="background: rgba(212,175,55,0.2); color: #d4af37;">SECURE
-                NODE</span>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert bg-success bg-opacity-10 border-0 text-success rounded-3 mb-4 d-flex align-items-center animate-in">
+            <i class="fas fa-check-circle me-2"></i> @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="row">
+        <!-- Fulfillment Queue -->
+        <div class="col-lg-8 animate-in delay-1">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="display-font mb-0">Fulfillment Queue</h4>
+                <span class="badge badge-cc-warning">@Model.Count() PENDING</span>
             </div>
-        </div>
 
-        <h4 class="fw-bold mb-4" style="font-family: 'Playfair Display', serif;"><i class="fas fa-stream me-2"></i>
-            Fulfillment Queue</h4>
-            <div class="row g-4 mb-5">
-                @if (Model != null && Model.Any())
-                {
-                    foreach (var order in Model)
+            @if (Model.Any())
+            {
+                <div class="d-flex flex-column gap-3">
+                    @foreach (var order in Model)
                     {
-                        <div class="col-lg-4 col-md-6">
-                            <div class="card border-0 shadow-sm rounded-5 p-4 bg-white position-relative overflow-hidden h-100 transition-up">
-                                <div style="position:absolute; top:0; left:0; width:5px; height:100%; background:#d4af37"></div>
-                                <div class="d-flex justify-content-between mb-3">
-                                    <span class="fw-bold text-muted small">#ORD-@order.Id</span>
-                                    <span class="badge bg-gold text-dark rounded-pill px-2"
-                                          style="background:#d4af37">@order.Status</span>
+                        <div class="card card-cc border-0 p-4 border-start border-4 border-primary">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span class="font-monospace text-primary fw-bold me-2">#ORDER-@order.Id</span>
+                                        <span class="badge badge-cc-warning small">AWAITING DISPATCH</span>
+                                    </div>
+                                    <h6 class="fw-bold mb-1">@order.ProductName</h6>
+                                    <p class="text-secondary small mb-0">
+                                        <i class="fas fa-user me-1"></i> @order.CustomerName • 
+                                        
+                                    </p>
                                 </div>
-                                <h5 class="fw-bold mb-1">@order.ProductName</h5>
-                                <p class="text-muted small mb-3"><i class="fas fa-user-circle me-1"></i> @order.SellerEmail</p>
-
-                                <div class="d-flex align-items-center mb-4 bg-light p-2 rounded-4">
-                                    <div class="ps-2"><span class="h4 mb-0 fw-bold">@order.Quantity</span> <small
-                                        class="text-muted">Units Requested</small></div>
-                                    </div>
-
-                                    <div class="d-grid">
-                                        <a asp-action="ProcessOrder" asp-route-id="@order.Id"
-                                               class="btn btn-dark rounded-pill py-2 fw-bold shadow-sm">
-                                            DISPATCH ORDER
-                                        </a>
-                                    </div>
+                                <div class="text-end">
+                                    <div class="h5 fw-bold mb-1">Qty: @order.Quantity</div>
+                                    <form asp-action="DispatchOrder" method="post">
+                                        <input type="hidden" name="orderId" value="@order.Id" />
+                                        <button type="submit" class="btn btn-cc btn-cc-primary btn-sm py-2 px-3 shadow-glow">
+                                            DISPATCH <i class="fas fa-paper-plane ms-1"></i>
+                                        </button>
+                                    </form>
                                 </div>
                             </div>
-                        }
-                    } else
-                    {
-                        <div class="col-12 text-center opacity-50 py-5">
-                            <i class="fas fa-box-open fa-3x mb-3"></i>
-                            <p>No active fulfillment requests at this moment.</p>
                         </div>
                     }
                 </div>
+            }
+            else
+            {
+                <div class="text-center py-5 bg-light rounded-3">
+                    <i class="fas fa-clipboard-check fa-3x text-tertiary mb-3 opacity-50"></i>
+                    <p class="text-secondary mb-0">All orders dispatched. Queue is clear.</p>
+                </div>
+            }
+        </div>
 
-                <h4 class="fw-bold mb-4" style="font-family: 'Playfair Display', serif;"><i class="fas fa-warehouse me-2"></i>
-                    Inventory Procurement</h4>
-                    <div class="row g-3">
-                        @if (ViewBag.Inventory != null)
-                        {
-                            foreach (var item in (IEnumerable<CozyComfortApp.Models.Product>)ViewBag.Inventory)
-                            {
-                                <div class="col-lg-3 col-md-4">
-                                    <div class="p-4 rounded-5 border bg-white shadow-sm text-center h-100">
-                                        <h6 class="fw-bold">@item.Name</h6>
-                                        <div class="mb-3"><span class="h3 fw-bold">@item.StockQuantity</span> <small
-                                            class="text-muted">left</small></div>
-                                            <form asp-action="SendFactoryRequest" method="post">
-                                                <input type="hidden" name="productId" value="@item.Id" />
-                                                <input type="hidden" name="productName" value="@item.Name" />
-                                                <div class="input-group mb-2">
-                                                    <input type="number" name="qty"
-                                                           class="form-control rounded-pill-start text-center border-0 bg-light" value="50">
-                                                    <button type="submit" class="btn btn-outline-dark rounded-pill-end px-3">Refill</button>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-                                }
-                            }
-                        </div>
-                    </div>
+        <!-- Hub Stats / Quick Inventory -->
+        <div class="col-lg-4 animate-in delay-2">
+             <div class="card card-cc border-0 bg-dark text-white p-4 mb-4">
+                 <h5 class="display-font mb-4">Hub Metrics</h5>
+                 <div class="d-flex justify-content-between mb-3 border-bottom border-secondary border-opacity-25 pb-3">
+                     <span class="opacity-75">Dispatch Efficiency</span>
+                     <span class="text-success fw-bold">94%</span>
+                 </div>
+                 <div class="d-flex justify-content-between mb-3 border-bottom border-secondary border-opacity-25 pb-3">
+                     <span class="opacity-75">Active Fleet</span>
+                     <span class="text-warning fw-bold">12 Vehicles</span>
+                 </div>
+                 <div class="d-flex justify-content-between">
+                     <span class="opacity-75">Pending Returns</span>
+                     <span class="text-danger fw-bold">2</span>
+                 </div>
+             </div>
+        </div>
+    </div>
+</div>

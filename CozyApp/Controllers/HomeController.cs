@@ -34,5 +34,11 @@ namespace CozyComfortApp.Controllers
 
             return View(products);
         }
+
+        public IActionResult MyOrders()
+        {
+            var orders = _context.Orders.ToList();
+            return View(orders);
+        }
     }
 }

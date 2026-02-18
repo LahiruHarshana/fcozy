@@ -12,7 +12,7 @@ public class StockRequestController : ControllerBase
     {
         if (request == null) return BadRequest();
         
-        // ඇණවුම ලැබුණු බව තහවුරු කිරීම
+        // Confirming the order was received
         request.Status = "Received";
         return Ok(new { Message = "Stock request received by Manufacturer.", RequestId = request.Id });
     }

@@ -4,41 +4,67 @@ using CozyComfortApp.Data;
 using System.Collections.Generic;
 using System.Linq;
 using System;
+using CozyComfortApp.Extensions; // Import extensions
+using Microsoft.AspNetCore.Http; // Import Http
 
 namespace CozyComfortApp.Controllers
 {
     public class CartController : Controller
     {
         private readonly CozyDbContext _context;
-        private static List<CartItem> _cartItems = new List<CartItem>();
+        private const string CartSessionKey = "CartItems";
 
         public CartController(CozyDbContext context)
         {
             _context = context;
         }
 
+        // Helper property to get/set cart from Session
+        private List<CartItem> Cart
+        {
+            get
+            {
+                var cart = HttpContext.Session.GetObjectFromJson<List<CartItem>>(CartSessionKey);
+                return cart ?? new List<CartItem>();
+            }
+            set
+            {
+                HttpContext.Session.SetObjectAsJson(CartSessionKey, value);
+            }
+        }
+
         public IActionResult Index()
         {
-            ViewBag.GrandTotal = _cartItems.Sum(i => i.UnitPrice * i.Quantity);
-            return View(_cartItems);
+            var cart = Cart;
+            ViewBag.GrandTotal = cart.Sum(i => i.UnitPrice * i.Quantity);
+            return View(cart);
         }
 
         [HttpPost]
-        public IActionResult AddToCart(int productId, string productName, decimal price, int quantity)
+        public IActionResult AddToCart(int productId, int quantity)
         {
-            var existingItem = _cartItems.FirstOrDefault(i => i.ProductId == productId);
+            var product = _context.Products.Find(productId);
+            if (product == null)
+            {
+                return NotFound();
+            }
+
+            var cart = Cart;
+            var existingItem = cart.FirstOrDefault(i => i.ProductId == productId);
             if (existingItem != null) existingItem.Quantity += quantity;
             else
             {
-                _cartItems.Add(new CartItem { ProductId = productId, ProductName = productName, UnitPrice = price, Quantity = quantity });
+                cart.Add(new CartItem { ProductId = productId, ProductName = product.Name, ImageName = product.ImageName, UnitPrice = product.Price, Quantity = quantity });
             }
+            Cart = cart; // Save back to session
             return RedirectToAction("Index");
         }
 
         public IActionResult GetQuotations()
         {
-            if (_cartItems.Count == 0) return RedirectToAction("Index");
-            decimal cartSubtotal = _cartItems.Sum(i => i.UnitPrice * i.Quantity);
+            var cart = Cart;
+            if (cart.Count == 0) return RedirectToAction("Index");
+            decimal cartSubtotal = cart.Sum(i => i.UnitPrice * i.Quantity);
 
             var quotes = new List<QuotationViewModel>
             {
@@ -50,19 +76,20 @@ namespace CozyComfortApp.Controllers
             decimal minPrice = quotes.Min(q => q.Price);
             foreach (var q in quotes) { if (q.Price == minPrice) q.IsBestPrice = true; }
 
-            var model = new QuotationSummaryViewModel { Quotations = quotes, Subtotal = cartSubtotal, TotalItems = _cartItems.Sum(i => i.Quantity) };
+            var model = new QuotationSummaryViewModel { Quotations = quotes, Subtotal = cartSubtotal, TotalItems = cart.Sum(i => i.Quantity) };
             return View(model);
         }
 
         [HttpGet]
         public IActionResult Checkout(string distributor, decimal total)
         {
-            if (_cartItems.Count == 0) return RedirectToAction("Index");
+            var cart = Cart;
+            if (cart.Count == 0) return RedirectToAction("Index");
             var model = new CheckoutViewModel
             {
                 DistributorName = distributor ?? "Aura Logistics Hub",
-                Quantity = _cartItems.Sum(i => i.Quantity),
-                UnitPrice = _cartItems.Count > 0 ? _cartItems[0].UnitPrice : 0
+                Quantity = cart.Sum(i => i.Quantity),
+                UnitPrice = cart.Count > 0 ? cart[0].UnitPrice : 0
             };
             return View(model);
         }
@@ -70,7 +97,8 @@ namespace CozyComfortApp.Controllers
         [HttpPost]
         public IActionResult PlaceOrder(CheckoutViewModel model)
         {
-            if (_cartItems.Count == 0) return RedirectToAction("Index");
+            var cart = Cart;
+            if (cart.Count == 0) return RedirectToAction("Index");
 
             string distributorEmail = "";
             string selectedDist = (model.DistributorName ?? "").ToLower().Trim();
@@ -79,7 +107,7 @@ namespace CozyComfortApp.Controllers
             else if (selectedDist.Contains("nexus")) distributorEmail = "nexussupplychain@cozy.com";
             else if (selectedDist.Contains("velocity")) distributorEmail = "velocitydistribution@cozy.com";
 
-            foreach (var item in _cartItems)
+            foreach (var item in cart)
             {
                 var newOrder = new Order
                 {
@@ -94,7 +122,10 @@ namespace CozyComfortApp.Controllers
                 _context.Orders.Add(newOrder);
             }
             _context.SaveChanges();
-            _cartItems.Clear();
+            
+            // Clear the cart in session
+            Cart = new List<CartItem>(); 
+            
             return RedirectToAction("OrderSuccess", new { orderId = "ORD" + DateTime.Now.Ticks, distributor = model.DistributorName });
         }
 

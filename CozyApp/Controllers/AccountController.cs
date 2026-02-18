@@ -23,6 +23,9 @@ namespace CozyComfortApp.Controllers
 
             if (user != null)
             {
+                // Store email in session so DistributorController can identify the user
+                HttpContext.Session.SetString("DistributorEmail", user.Email);
+
                 if (user.Email.Equals("auralogistichub@cozy.com", System.StringComparison.OrdinalIgnoreCase))
                     return RedirectToAction("AuraLogisticHubDashboard", "Distributor");
 
@@ -54,6 +57,8 @@ namespace CozyComfortApp.Controllers
                     if (user.Role == "Distributor")
                     {
                         string email = user.Email.ToLower().Trim();
+                        // Store email in session so DistributorController can identify the user
+                        HttpContext.Session.SetString("DistributorEmail", user.Email);
 
                         if (email == "auralogistichub@cozy.com")
                             return RedirectToAction("AuraLogisticHubDashboard", "Distributor");

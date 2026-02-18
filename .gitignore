@@ -1,54 +1,44 @@
-# Repository
-# https://github.com/LahiruHarshana/fcozy.git
-
-# macOS
-.DS_Store
-
-# Build results
+# Build and Release
 [Bb]in/
 [Oo]bj/
+[Ll]ogs/
+TestResults/
 
-# User-specific files
-*.user
-*.suo
-*.userosscache
-*.sln.docstates
-
-# IDE folders
+# Visual Studio & IDEs
 .vs/
 .vscode/
 .idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# System Files
+.DS_Store
+Thumbs.db
 
 # Logs
 *.log
-logs/
 
-# ASP.NET / runtime files
-appsettings.*.local.json
+# App Settings (Local/Environment specific secrets)
+appsettings.Development.json
+appsettings.Local.json
 
-# Test and coverage
-TestResults/
-*.trx
-coverage/
-*.coverage
-*.coveragexml
+# Temporary Files
+*.tmp
+*.bak
+*.swp
+*.~*
 
-# NuGet
-*.nupkg
-*.snupkg
-packages/
-
-# Node (if frontend assets are added)
+# Node/Frontend
 node_modules/
+npm-debug.log
+yarn-error.log
 
-# Publish artifacts
+# Publish
 publish/
 artifacts/
 
-# EF Core generated SQL or temp outputs
-*.mdf
-*.ldf
-
-# Misc temp
-*.tmp
-*.temp
+# OS Generated
+.Spotlight-V100
+.Trashes

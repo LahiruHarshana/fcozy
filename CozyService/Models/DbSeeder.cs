@@ -37,6 +37,29 @@ namespace CozyService.Models
                 context.SaveChanges();
                 Console.WriteLine("✅ CozyService stock requests seeded successfully.");
             }
+
+            // Seed Products sample (only if empty)
+            if (!context.Products.Any())
+            {
+                context.Products.AddRange(
+                    new Product
+                    {
+                        ModelName = "Royal Cashmere Throw",
+                        Material = "Cashmere",
+                        StockLevel = 120,
+                        Price = 249.99m
+                    },
+                    new Product
+                    {
+                        ModelName = "Summer Breeze",
+                        Material = "Cotton",
+                        StockLevel = 80,
+                        Price = 89.50m
+                    }
+                );
+                context.SaveChanges();
+                Console.WriteLine("✅ CozyService products seeded successfully.");
+            }
         }
     }
 }

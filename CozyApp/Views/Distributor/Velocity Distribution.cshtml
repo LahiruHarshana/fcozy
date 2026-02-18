@@ -1,14 +1,28 @@
 @model IEnumerable<CozyComfortApp.Models.Order>
 <div class="container-fluid mt-5">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert bg-success bg-opacity-10 border-0 text-success rounded-3 mb-4 d-flex align-items-center">
+            <i class="fas fa-check-circle me-2"></i> @TempData["SuccessMessage"]
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert bg-danger bg-opacity-10 border-0 text-danger rounded-3 mb-4 d-flex align-items-center">
+            <i class="fas fa-exclamation-circle me-2"></i> @TempData["Error"]
+        </div>
+    }
+
     <div class="card border-0 shadow-lg rounded-5 p-5 mb-5" style="background: #ffffff;">
         <div class="row align-items-center">
             <div class="col-md-8">
-                <h1 class="fw-bold mb-1" style="color: #2575fc; font-family: 'Playfair Display', serif;">NEXUS SUPPLY
-                    CHAIN</h1>
-                    <p class="text-muted">Global Partner Distribution Node</p>
+                <h1 class="fw-bold mb-1" style="color: #2575fc; font-family: 'Playfair Display', serif;">VELOCITY
+                    DISTRIBUTION</h1>
+                    <p class="text-muted">Express Distribution Network</p>
                 </div>
                 <div class="col-md-4 text-md-end"><span class="h5 fw-bold text-success"><i class="fas fa-check-circle"></i>
-                    NODE HEALTHY</span></div>
+                    SYSTEM ACTIVE</span></div>
                 </div>
             </div>
 
@@ -17,13 +31,13 @@
                 @foreach (var order in Model)
                 {
                     <div class="col-md-6">
-                        <div class="card border-0 shadow rounded-4 p-4 h-100 bg-white border-bottom border-primary border-4">
+                        <div class="card border-0 shadow rounded-4 p-4 h-100 bg-white border-bottom border-info border-4">
                             <div class="d-flex justify-content-between mb-3 align-items-start">
                                 <div>
                                     <h5 class="fw-bold mb-0">@order.ProductName</h5>
-                                    <span class="text-muted small">Reference: NEX-@order.Id</span>
+                                    <span class="text-muted small">Reference: VEL-@order.Id</span>
                                 </div>
-                                <span class="badge bg-primary rounded-pill px-3">@order.Status</span>
+                                <span class="badge bg-info rounded-pill px-3">@order.Status</span>
                             </div>
                             <div class="p-3 bg-light rounded-4 mb-4">
                                 <div class="row">
@@ -33,12 +47,12 @@
                                     </div>
                                     <div class="col-6 text-end">
                                         <small class="text-muted text-uppercase d-block">Quantity</small>
-                                        <span class="h4 fw-bold mb-0 text-primary">@order.Quantity</span>
+                                        <span class="h4 fw-bold mb-0 text-info">@order.Quantity</span>
                                     </div>
                                 </div>
                             </div>
                             <a asp-action="ProcessOrder" asp-route-id="@order.Id"
-                               class="btn btn-outline-primary w-100 rounded-pill fw-bold">MANAGE SHIPMENT</a>
+                               class="btn btn-outline-info w-100 rounded-pill fw-bold">MANAGE SHIPMENT</a>
                         </div>
                     </div>
                 }
@@ -54,12 +68,14 @@
                             <p class="text-muted small mb-3">On Hand: @item.StockQuantity</p>
                             <form asp-action="SendFactoryRequest" method="post">
                                 <input type="hidden" name="productId" value="@item.Id" />
+                                <input type="hidden" name="returnTo" value="velocity" />
                                 <input type="number" name="qty"
                                        class="form-control text-center mb-2 border-0 bg-light rounded-pill small" value="100">
-                                <button type="submit" class="btn btn-primary w-100 rounded-pill btn-sm">REFILL</button>
+                                <button type="submit" class="btn btn-info w-100 rounded-pill btn-sm">REFILL</button>
                             </form>
                         </div>
                     </div>
                 }
             </div>
         </div>
+

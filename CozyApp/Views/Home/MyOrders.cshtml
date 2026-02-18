@@ -1,3 +1,5 @@
+@model List<CozyComfortApp.Models.Order>
+
 <div class="container mt-5 pt-4">
     <div class="mb-5">
         <h2 class="fw-bold" style="font-family: 'Playfair Display', serif;">Acquisition History</h2>
@@ -10,27 +12,43 @@
                 <thead style="background: #fafafa; border-bottom: 1px solid #eee;">
                     <tr class="text-uppercase small fw-bold text-muted" style="letter-spacing: 1px;">
                         <th class="p-4">Reference</th>
-                        <th>Placed On</th>
+                        <th>Product</th>
+                        <th>Quantity</th>
                         <th>Valuation</th>
                         <th>Shipment Status</th>
                         <th class="text-center">Action</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr class="border-bottom" style="transition: 0.3s;">
-                        <td class="p-4">
-                            <span class="fw-bold text-dark">#ORD-9012</span>
-                        </td>
-                        <td class="text-muted">Oct 24, 2024</td>
-                        <td class="fw-bold text-dark">LKR 45,500.00</td>
-                        <td>
-                            <span class="badge rounded-pill px-3 py-2"
-                                  style="background: rgba(212, 175, 55, 0.1); color: #d4af37;">PREPARING</span>
-                        </td>
-                        <td class="text-center">
-                            <button class="btn btn-dark btn-sm rounded-pill px-4 py-2">MANAGE</button>
-                        </td>
-                    </tr>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var order in Model)
+                        {
+                            <tr class="border-bottom" style="transition: 0.3s;">
+                                <td class="p-4">
+                                    <span class="fw-bold text-dark">#ORD-@order.Id.ToString("D4")</span>
+                                </td>
+                                <td class="text-muted">@order.ProductName</td>
+                                <td class="text-muted">@order.Quantity</td>
+                                <td class="fw-bold text-dark">LKR @order.TotalAmount.ToString("N2")</td>
+                                <td>
+                                    <span class="badge rounded-pill px-3 py-2"
+                                          style="background: rgba(212, 175, 55, 0.1); color: #d4af37;">@order.Status.ToUpper()</span>
+                                </td>
+                                <td class="text-center">
+                                    <button class="btn btn-dark btn-sm rounded-pill px-4 py-2">MANAGE</button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center p-5 text-muted">
+                                <p class="mb-0">No orders found.</p>
+                            </td>
+                        </tr>
+                    }
                 </tbody>
             </table>
         </div>
